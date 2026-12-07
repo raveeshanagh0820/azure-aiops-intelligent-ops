@@ -1,0 +1,6 @@
+// Predictive CPU & Memory Anomaly Query for Azure Log Analytics
+Perf
+| where TimeGenerated > ago(1h)
+| where ObjectName == "Processor" and CounterName == "% Processor Time"
+| summarize AvgCPU = avg(CounterValue), P95CPU = percentile(CounterValue, 95) by Computer, bin(TimeGenerated, 5m)
+| where P95CPU > 85
